@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>V-Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📝 V-Notes</h1>
+      <div id="userBox">
+        <button id="googleLogin" class="white">Sign in with Google</button>
+        <!-- Avatar and dropdown will be injected here by JS -->
+      </div>
+    </header>
+    <main>
+      <!-- Compact composer bar -->
+      <section class="composer-compact" id="compactComposer">
+        <div class="compact-input">
+          <span class="note-icon">📝</span>
+          <span class="placeholder-text">Take a note...</span>
+        </div>
+      </section>
+
+      <!-- Expanded composer form (initially hidden) -->
+      <section
+        class="composer-expanded"
+        id="expandedComposer"
+        style="display: none"
+      >
+        <form class="composer" onsubmit="return false;">
+          <input id="title" placeholder="Title" />
+          <textarea
+            id="content"
+            placeholder="Take a note..."
+            rows="4"
+          ></textarea>
+          <div class="composer-actions">
+            <div class="composer-tools">
+              <input
+                id="color"
+                type="color"
+                value="#ffffff"
+                title="Note color"
+              />
+              <input id="labels" placeholder="Labels" />
+            </div>
+            <div class="composer-buttons">
+              <button id="closeBtn" type="button" class="close-btn">
+                Close
+              </button>
+              <button id="addBtn" type="submit">Add Note</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="notesEl"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
