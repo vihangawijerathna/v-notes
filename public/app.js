@@ -1,5 +1,14 @@
 const tokenKey = "token";
-const api = "/api/notes";
+
+// API Configuration
+// For local development: uses localhost
+// For production: update the URL below with your deployed backend URL
+const API_BASE =
+  window.location.hostname === "localhost"
+    ? "http://localhost:4000"
+    : "https://v-notes-eight.vercel.app/"; // 👈 REPLACE THIS with your actual backend URL
+
+const api = `${API_BASE}/api/notes`;
 
 // Bootstrap token from URL hash or query (for /dashboard?token=...)
 (function bootstrapAuth() {
@@ -106,7 +115,7 @@ if (token()) {
 } else {
   googleLoginBtn.style.display = "";
   googleLoginBtn.addEventListener("click", () => {
-    location.href = "/auth/google";
+    location.href = `${API_BASE}/auth/google`;
   });
 }
 
